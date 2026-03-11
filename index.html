@@ -1206,6 +1206,174 @@
   .case-img-wrap:hover .media-edit-btn,
   .about-img-wrap:hover .media-edit-btn { display: block; }
   .media-edit-btn:hover { background: var(--pink); }
+
+  /* CLOUDINARY MODAL */
+  .cl-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .cl-modal-overlay.active { display: flex; }
+
+  .cl-modal {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 520px;
+    position: relative;
+  }
+
+  .cl-modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    color: var(--lime);
+  }
+
+  .cl-modal-sub {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .cl-steps {
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--gray);
+    line-height: 1.9;
+    font-family: 'Space Mono', monospace;
+  }
+  .cl-steps b { color: var(--lime); }
+  .cl-steps a { color: var(--cyan); text-decoration: none; }
+
+  .cl-input-wrap {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .cl-url-input {
+    flex: 1;
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cl-url-input:focus { border-color: var(--lime); }
+  .cl-url-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .cl-apply-btn {
+    background: var(--lime);
+    color: var(--dark);
+    border: none;
+    padding: 0.75rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .cl-apply-btn:hover { background: var(--pink); color: white; }
+
+  .cl-preview-wrap {
+    aspect-ratio: 16/9;
+    background: #0a0a0a;
+    border: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .cl-preview-wrap img,
+  .cl-preview-wrap video {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .cl-preview-placeholder {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Space Mono', monospace;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .cl-modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+
+  .cl-cancel-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--gray);
+    padding: 0.6rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .cl-cancel-btn:hover { border-color: var(--gray); color: white; }
+
+  .cl-confirm-btn {
+    background: var(--lime);
+    color: var(--dark);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .cl-confirm-btn:hover { background: var(--pink); color: white; }
+  .cl-confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .cl-close-btn {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .cl-close-btn:hover { color: white; }
+
+  .cl-cloud-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.2);
+    padding: 0.3rem 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--lime);
+    margin-bottom: 1.2rem;
+    border-radius: 2px;
+  }
+
 </style>
 </head>
 <body>
@@ -1253,7 +1421,7 @@
   <div class="mobile-menu-socials">
     <a href="https://instagram.com/" target="_blank" title="Instagram">📸</a>
     <a href="https://linkedin.com/" target="_blank" title="LinkedIn">💼</a>
-    <a href="mailto:kennedy@email.com" title="Email">✉️</a>
+    <a href="/cdn-cgi/l/email-protection#4f242a21212a2b360f2a222e2623612c2022" title="Email">✉️</a>
   </div>
 </div>
 
@@ -1292,11 +1460,11 @@
 
   <div class="about-grid">
     <div class="about-img-wrap">
-      <div class="about-img-placeholder" id="aboutImgZone" onclick="triggerUpload('aboutPhoto', 'image')">
+      <div class="about-img-placeholder" id="aboutImgZone" onclick="openClModal('aboutPhoto')">
         <img class="uploaded" id="aboutPhotoPreview" src="" alt="" style="display:none;">
         <div class="upload-icon" id="aboutUploadIcon">🖼️</div>
         <div class="upload-text" id="aboutUploadText">Click to upload your photo<br><small>JPG, PNG, WEBP</small></div>
-        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('aboutPhoto', 'image')">Change Photo</button>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('aboutPhoto')">Change Photo</button>
       </div>
       <div class="about-corner"></div>
     </div>
@@ -1497,13 +1665,13 @@
           <span class="tool-badge">Google Analytics</span>
         </div>
       </div>
-      <div class="case-img-wrap" id="case1ImgWrap" onclick="triggerUpload('case1Img', 'image')">
+      <div class="case-img-wrap" id="case1ImgWrap" onclick="openClModal('case1Img')">
         <img id="case1ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
         <div class="case-img-upload" id="case1ImgUpload">
           <span style="font-size:1.5rem; opacity:0.3;">📊</span>
           <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
         </div>
-        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case1Img', 'image')">Change</button>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('case1Img')">Change</button>
       </div>
     </div>
 
@@ -1529,13 +1697,13 @@
           <span class="tool-badge">Hotjar</span>
         </div>
       </div>
-      <div class="case-img-wrap" id="case2ImgWrap" onclick="triggerUpload('case2Img', 'image')">
+      <div class="case-img-wrap" id="case2ImgWrap" onclick="openClModal('case2Img')">
         <img id="case2ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
         <div class="case-img-upload" id="case2ImgUpload">
           <span style="font-size:1.5rem; opacity:0.3;">📈</span>
           <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
         </div>
-        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case2Img', 'image')">Change</button>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('case2Img')">Change</button>
       </div>
     </div>
 
@@ -1561,13 +1729,13 @@
           <span class="tool-badge">Canva</span>
         </div>
       </div>
-      <div class="case-img-wrap" id="case3ImgWrap" onclick="triggerUpload('case3Img', 'image')">
+      <div class="case-img-wrap" id="case3ImgWrap" onclick="openClModal('case3Img')">
         <img id="case3ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
         <div class="case-img-upload" id="case3ImgUpload">
           <span style="font-size:1.5rem; opacity:0.3;">📱</span>
           <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
         </div>
-        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case3Img', 'image')">Change</button>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('case3Img')">Change</button>
       </div>
     </div>
 
@@ -1593,13 +1761,13 @@
           <span class="tool-badge">A/B Testing</span>
         </div>
       </div>
-      <div class="case-img-wrap" id="case4ImgWrap" onclick="triggerUpload('case4Img', 'image')">
+      <div class="case-img-wrap" id="case4ImgWrap" onclick="openClModal('case4Img')">
         <img id="case4ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
         <div class="case-img-upload" id="case4ImgUpload">
           <span style="font-size:1.5rem; opacity:0.3;">📧</span>
           <span style="font-size:0.75rem; color:var(--gray);">Click to add email screenshot</span>
         </div>
-        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case4Img', 'image')">Change</button>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('case4Img')">Change</button>
       </div>
     </div>
   </div>
@@ -1691,10 +1859,50 @@
   <div style="font-size:0.7rem; color:var(--gray); font-family:'Space Mono',monospace;">Graphic Design · Video · Marketing</div>
 </footer>
 
+
+<!-- CLOUDINARY MEDIA MODAL -->
+<div class="cl-modal-overlay" id="clModalOverlay">
+  <div class="cl-modal">
+    <button class="cl-close-btn" onclick="closeClModal()">✕</button>
+    <div class="cl-modal-title">Add Media</div>
+    <div class="cl-modal-sub">Powered by your Cloudinary account</div>
+
+    <div class="cl-cloud-badge">☁️ Cloud: dcezmq1vr</div>
+
+    <div class="cl-steps">
+      <b>How to get your URL:</b><br>
+      1. Go to <a href="https://cloudinary.com/console/media_library" target="_blank">cloudinary.com → Media Library</a><br>
+      2. Upload your image or video<br>
+      3. Click the file → click <b>"Copy URL"</b><br>
+      4. Paste it in the box below ↓
+    </div>
+
+    <div class="cl-input-wrap">
+      <input
+        class="cl-url-input"
+        id="clUrlInput"
+        type="url"
+        placeholder="https://res.cloudinary.com/dcezmq1vr/image/upload/..."
+        oninput="previewClMedia()"
+      >
+      <button class="cl-apply-btn" onclick="previewClMedia()">Preview</button>
+    </div>
+
+    <div class="cl-preview-wrap" id="clPreviewWrap">
+      <div class="cl-preview-placeholder">Your media preview will appear here</div>
+    </div>
+
+    <div class="cl-modal-actions">
+      <button class="cl-cancel-btn" onclick="closeClModal()">Cancel</button>
+      <button class="cl-confirm-btn" id="clConfirmBtn" onclick="confirmClMedia()" disabled>Apply Media</button>
+    </div>
+  </div>
+</div>
+
 <!-- HIDDEN FILE INPUT -->
 <input type="file" id="globalFileInput" style="display:none;" onchange="handleFileUpload(event)">
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
   // =====================
   // HAMBURGER MENU
   // =====================
@@ -1805,7 +2013,7 @@
             ? `<video src="${item.media}" muted loop autoplay playsinline></video>`
             : `<img src="${item.media}" alt="${item.title}">`
         ) : `
-          <div class="portfolio-upload-zone" onclick="triggerPortfolioUpload(${item.id})">
+          <div class="portfolio-upload-zone" onclick="openClModal('portfolio_${item.id}')">
             <div class="upload-icon">+</div>
             <div class="upload-text">Upload Image or Video<br><small>JPG, PNG, MP4</small></div>
           </div>
@@ -1814,7 +2022,7 @@
           <div class="portfolio-overlay-title">${item.title}</div>
           <div class="portfolio-overlay-tag">${item.tag}</div>
         </div>
-        ${item.media ? `<button class="media-edit-btn" onclick="event.stopPropagation(); triggerPortfolioUpload(${item.id})">Change</button>` : ''}
+        ${item.media ? `<button class="media-edit-btn" onclick="event.stopPropagation(); openClModal('portfolio_${item.id}')">Change</button>` : ''}
       </div>
     `).join('') + `
       <div class="add-card-btn" onclick="addPortfolioCard()">
@@ -1866,9 +2074,9 @@
         <div class="video-wrap" id="vwrap_${v.id}">
           ${v.media ? `
             <video src="${v.media}" controls preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>
-            <button class="media-edit-btn" onclick="triggerVideoUpload(${v.id})">Change</button>
+            <button class="media-edit-btn" onclick="openClModal('video_${v.id}')">Change</button>
           ` : `
-            <div class="video-upload-zone" onclick="triggerVideoUpload(${v.id})">
+            <div class="video-upload-zone" onclick="openClModal('video_${v.id}')">
               <div class="upload-icon">🎬</div>
               <div class="video-play-btn">▶</div>
               <div class="upload-text" style="font-size:0.75rem; color:var(--gray); text-align:center;">Click to upload video<br><small>MP4, MOV, WEBM</small></div>
@@ -1892,66 +2100,108 @@
     renderVideos();
   }
 
+
   // =====================
-  // UPLOAD SYSTEM
+  // CLOUDINARY MODAL SYSTEM
   // =====================
-  let currentUploadTarget = null;
-  let currentUploadType = null;
+  const CLOUD_NAME = 'dcezmq1vr';
+  let clTarget = null;
+  let clConfirmedUrl = null;
 
-  function triggerUpload(target, type) {
-    currentUploadTarget = target;
-    currentUploadType = type;
-    const input = document.getElementById('globalFileInput');
-    input.accept = type === 'video' ? 'video/*' : 'image/*';
-    input.click();
+  function openClModal(target) {
+    clTarget = target;
+    clConfirmedUrl = null;
+    document.getElementById('clUrlInput').value = '';
+    document.getElementById('clPreviewWrap').innerHTML = '<div class="cl-preview-placeholder">Your media preview will appear here</div>';
+    document.getElementById('clConfirmBtn').disabled = true;
+    document.getElementById('clModalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('clUrlInput').focus(), 100);
   }
 
-  function triggerPortfolioUpload(id) {
-    currentUploadTarget = 'portfolio_' + id;
-    currentUploadType = 'any';
-    const input = document.getElementById('globalFileInput');
-    input.accept = 'image/*,video/*';
-    input.click();
+  function closeClModal() {
+    document.getElementById('clModalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    clTarget = null;
   }
 
-  function triggerVideoUpload(id) {
-    currentUploadTarget = 'video_' + id;
-    currentUploadType = 'video';
-    const input = document.getElementById('globalFileInput');
-    input.accept = 'video/*';
-    input.click();
+  function previewClMedia() {
+    const url = document.getElementById('clUrlInput').value.trim();
+    const wrap = document.getElementById('clPreviewWrap');
+    const confirmBtn = document.getElementById('clConfirmBtn');
+
+    if (!url) {
+      wrap.innerHTML = '<div class="cl-preview-placeholder">Your media preview will appear here</div>';
+      confirmBtn.disabled = true;
+      return;
+    }
+
+    const isVideo = url.includes('/video/') || /\.(mp4|mov|webm|avi)$/i.test(url);
+
+    wrap.innerHTML = '';
+    if (isVideo) {
+      const v = document.createElement('video');
+      v.src = url; v.controls = true; v.preload = 'metadata';
+      v.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      v.onerror = () => { wrap.innerHTML = '<div class="cl-preview-placeholder" style="color:#ff6b6b;">⚠ Could not load video. Check the URL.</div>'; confirmBtn.disabled = true; };
+      v.onloadedmetadata = () => { confirmBtn.disabled = false; clConfirmedUrl = url; };
+      wrap.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = url;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      img.onerror = () => { wrap.innerHTML = '<div class="cl-preview-placeholder" style="color:#ff6b6b;">⚠ Could not load image. Check the URL.</div>'; confirmBtn.disabled = true; };
+      img.onload = () => { confirmBtn.disabled = false; clConfirmedUrl = url; };
+      wrap.appendChild(img);
+    }
   }
 
-  function handleFileUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const isVideo = file.type.startsWith('video/');
+  function confirmClMedia() {
+    const url = clConfirmedUrl || document.getElementById('clUrlInput').value.trim();
+    if (!url || !clTarget) return;
 
-    if (currentUploadTarget === 'aboutPhoto') {
+    const isVideo = url.includes('/video/') || /\.(mp4|mov|webm|avi)$/i.test(url);
+
+    if (clTarget === 'aboutPhoto') {
       const img = document.getElementById('aboutPhotoPreview');
       img.src = url; img.style.display = 'block';
       document.getElementById('aboutUploadIcon').style.display = 'none';
       document.getElementById('aboutUploadText').style.display = 'none';
-    } else if (currentUploadTarget && currentUploadTarget.startsWith('portfolio_')) {
-      const id = parseInt(currentUploadTarget.split('_')[1]);
+
+    } else if (clTarget.startsWith('portfolio_')) {
+      const id = parseInt(clTarget.split('_')[1]);
       const item = portfolioItems.find(i => i.id === id);
       if (item) { item.media = url; item.type = isVideo ? 'video' : 'image'; renderPortfolio(); }
-    } else if (currentUploadTarget && currentUploadTarget.startsWith('video_')) {
-      const id = parseInt(currentUploadTarget.split('_')[1]);
+
+    } else if (clTarget.startsWith('video_')) {
+      const id = parseInt(clTarget.split('_')[1]);
       const card = videoCards.find(v => v.id === id);
       if (card) { card.media = url; renderVideos(); }
-    } else if (currentUploadTarget && currentUploadTarget.startsWith('case')) {
-      const key = currentUploadTarget;
+
+    } else if (clTarget.startsWith('case')) {
+      const key = clTarget;
       const preview = document.getElementById(key + 'Preview');
       const uploadZone = document.getElementById(key + 'Upload');
       if (preview) { preview.src = url; preview.style.display = 'block'; }
       if (uploadZone) uploadZone.style.display = 'none';
     }
 
-    showToast('✓ Uploaded successfully!');
-    e.target.value = '';
+    showToast('✓ Media applied from Cloudinary!');
+    closeClModal();
   }
+
+  // Close modal on overlay click
+  document.getElementById('clModalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeClModal();
+  });
+
+  // Enter key to preview
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('clModalOverlay').classList.contains('active')) {
+      previewClMedia();
+    }
+  });
+
 
   // =====================
   // LIGHTBOX
@@ -1990,11 +2240,4 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  // =====================
-  // FORM
-  // =====================
-  function handleFormSubmit(e) {
- 
+    setTime
