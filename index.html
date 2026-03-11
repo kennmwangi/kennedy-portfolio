@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kennedy Mwangi — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #C8F135;
+    --pink: #FF3CAC;
+    --orange: #FF6B2B;
+    --cyan: #00F5FF;
+    --purple: #7B2FBE;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --white: #F5F5F0;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--lime);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--lime);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--pink) !important; color: white !important; transform: scale(1.05); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(8rem, 18vw, 22rem);
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--pink);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--pink);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .hero-name .line1 { color: var(--white); display: block; }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--lime);
+    display: block;
+  }
+
+  .hero-desc {
+    max-width: 500px;
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 400;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+  }
+  .pill {
+    padding: 0.4rem 1rem;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pill-1 { border-color: var(--lime); color: var(--lime); }
+  .pill-2 { border-color: var(--pink); color: var(--pink); }
+  .pill-3 { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: var(--dark);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--pink); color: white; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* FLOATING SHAPES */
+  .shape {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: floatShape 8s ease-in-out infinite;
+  }
+  .shape-1 { width: 400px; height: 400px; background: var(--purple); top: -100px; right: -100px; animation-delay: 0s; }
+  .shape-2 { width: 300px; height: 300px; background: var(--pink); bottom: 0; left: 20%; animation-delay: 3s; }
+  .shape-3 { width: 200px; height: 200px; background: var(--cyan); top: 30%; right: 25%; animation-delay: 5s; }
+
+  @keyframes floatShape {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 4rem;
+    height: 1px;
+    background: var(--pink);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-img-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--dark3);
+    border: 2px dashed rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-placeholder:hover { border-color: var(--lime); }
+  .about-img-placeholder img.uploaded {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .upload-icon { font-size: 2.5rem; opacity: 0.4; }
+  .upload-text { font-size: 0.8rem; color: var(--gray); text-align: center; }
+
+  .about-corner {
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 80px; height: 80px;
+    background: var(--lime);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .about-content { padding-top: 1rem; }
+
+  .about-bio {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat {
+    border-left: 3px solid var(--lime);
+    padding-left: 1rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--lime);
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    background: var(--dark);
+  }
+
+  .exp-timeline {
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--lime), var(--pink), transparent);
+  }
+
+  .exp-item {
+    padding: 0 0 3rem 2.5rem;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--lime);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 12px var(--lime);
+  }
+
+  .exp-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--pink);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--cyan);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .exp-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--dark3);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .skill-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); }
+  .skill-card:hover.card-lime { border-color: var(--lime); }
+  .skill-card:hover.card-pink { border-color: var(--pink); }
+  .skill-card:hover.card-cyan { border-color: var(--cyan); }
+
+  .skill-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    position: absolute;
+    top: -1rem;
+    right: 1rem;
+    opacity: 0.05;
+    line-height: 1;
+  }
+
+  .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .skill-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .skill-bars { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .skill-bar-item { }
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.3rem;
+  }
+  .skill-bar-track {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1.5s ease;
+  }
+
+  /* PORTFOLIO GRID */
+  #portfolio {
+    background: var(--dark);
+  }
+
+  .portfolio-filter {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 1.2rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--gray);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--lime);
+    color: var(--dark);
+    border-color: var(--lime);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portfolio-item {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--dark3);
+    border: 2px dashed rgba(255,255,255,0.08);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .portfolio-item:hover { transform: scale(1.02); }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-item img, .portfolio-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .portfolio-upload-zone {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+  }
+  .portfolio-upload-zone:hover { background: rgba(200,241,53,0.05); }
+  .portfolio-upload-zone .upload-icon { font-size: 1.8rem; opacity: 0.3; }
+  .portfolio-upload-zone .upload-text { font-size: 0.7rem; color: var(--gray); text-align: center; }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.2rem;
+  }
+
+  .portfolio-overlay-title {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .portfolio-overlay-tag {
+    font-size: 0.7rem;
+    color: var(--lime);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .add-card-btn {
+    aspect-ratio: 4/3;
+    background: var(--dark3);
+    border: 2px dashed rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    font-family: 'Syne', sans-serif;
+    color: var(--gray);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 0;
+  }
+  .add-card-btn:hover { border-color: var(--lime); background: rgba(200,241,53,0.04); color: var(--lime); }
+
+  /* VIDEOS */
+  #videos {
+    background: var(--dark2);
+  }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .video-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .video-card:hover { transform: translateY(-4px); border-color: rgba(255,60,172,0.4); }
+
+  .video-wrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-upload-zone {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .video-upload-zone:hover { background: rgba(255,60,172,0.05); }
+  .video-upload-zone .upload-icon { font-size: 3rem; opacity: 0.3; }
+  .video-play-btn {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .video-play-btn:hover { background: var(--pink); border-color: var(--pink); transform: scale(1.1); }
+
+  .video-info {
+    padding: 1.2rem 1.5rem;
+  }
+  .video-title {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .video-desc {
+    font-size: 0.8rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .video-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    border: 1px solid var(--pink);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* MARKETING CASE STUDIES */
+  #marketing {
+    background: var(--dark);
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .case-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .case-card:hover { transform: translateY(-4px); }
+
+  .case-header {
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .case-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.1;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+  }
+
+  .case-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+  }
+
+  .case-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .case-body { padding: 1.5rem 2rem 2rem; }
+
+  .case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric {
+    text-align: center;
+    padding: 1rem;
+    background: var(--dark3);
+    border-radius: 4px;
+  }
+  .metric-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--lime);
+    display: block;
+  }
+  .metric-label {
+    font-size: 0.65rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .case-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tool-badge {
+    padding: 0.25rem 0.7rem;
+    background: rgba(255,255,255,0.06);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    color: var(--gray);
+  }
+
+  .case-img-wrap {
+    aspect-ratio: 16/9;
+    background: var(--dark3);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .case-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .case-img-upload {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--gray);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .case-img-upload:hover { background: rgba(0,245,255,0.05); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contact-info { }
+
+  .contact-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact-tagline span { color: var(--lime); }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--lime); }
+  .contact-link-icon {
+    width: 40px; height: 40px;
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover .contact-link-icon { border-color: var(--lime); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .form-input, .form-textarea, .form-select {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.8rem 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+    border-radius: 2px;
+    appearance: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--lime);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select option { background: var(--dark2); }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--lime);
+    color: var(--dark);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .form-submit:hover { background: var(--pink); color: white; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--lime); }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--gray);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+  }
+  .lightbox-content img, .lightbox-content video {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    display: block;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--lime);
+    color: var(--dark);
+    padding: 0.8rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    z-index: 10001;
+    transform: translateY(100px);
+    transition: transform 0.3s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .toast.show { transform: translateY(0); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--lime); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1100;
+  }
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--lime); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--lime); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(16px);
+    z-index: 1050;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0;
+    position: relative;
+    transition: color 0.2s;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: color 0.2s, transform 0.4s ease, opacity 0.4s ease;
+  }
+  .mobile-menu.open a {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+  .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+  .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+  .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+  .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+  .mobile-menu.open a:nth-child(6) { transition-delay: 0.3s; }
+  .mobile-menu.open a:nth-child(7) { transition-delay: 0.35s; }
+  .mobile-menu a:hover { color: var(--lime); }
+  .mobile-menu a.hire {
+    color: var(--lime);
+    border: 2px solid var(--lime);
+    padding: 0.4rem 2rem;
+    margin-top: 1rem;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+  }
+  .mobile-menu a.hire:hover { background: var(--lime); color: var(--dark); }
+
+  .mobile-menu-socials {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease 0.4s, transform 0.4s ease 0.4s;
+  }
+  .mobile-menu.open .mobile-menu-socials { opacity: 1; transform: translateY(0); }
+  .mobile-menu-socials a {
+    font-size: 1.5rem !important;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0 !important;
+    transition: transform 0.2s !important;
+  }
+  .mobile-menu-socials a:hover { transform: scale(1.2) !important; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .videos-grid, .cases-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ENTRANCE ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Edit overlay for uploaded media */
+  .media-edit-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    font-size: 0.65rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    z-index: 10;
+    transition: background 0.2s;
+    display: none;
+  }
+  .portfolio-item:hover .media-edit-btn,
+  .video-wrap:hover .media-edit-btn,
+  .case-img-wrap:hover .media-edit-btn,
+  .about-img-wrap:hover .media-edit-btn { display: block; }
+  .media-edit-btn:hover { background: var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content" id="lightboxContent">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Uploaded successfully!</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">KM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+  <a href="#videos" onclick="closeMenu()">Videos</a>
+  <a href="#marketing" onclick="closeMenu()">Marketing</a>
+  <a href="#contact" class="hire" onclick="closeMenu()">Hire Me</a>
+  <div class="mobile-menu-socials">
+    <a href="https://instagram.com/" target="_blank" title="Instagram">📸</a>
+    <a href="https://linkedin.com/" target="_blank" title="LinkedIn">💼</a>
+    <a href="mailto:kennedy@email.com" title="Email">✉️</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="hero-bg-text">KM</div>
+
+  <div class="hero-tag">Available for hire — Nairobi, Kenya</div>
+  <h1 class="hero-name">
+    <span class="line1">Kennedy</span>
+    <span class="line2">Mwangi</span>
+  </h1>
+  <p class="hero-desc">I craft bold visual identities, cinematic videos, and data-driven digital marketing campaigns that make brands impossible to ignore.</p>
+
+  <div class="hero-pills">
+    <span class="pill pill-1">Graphic Design</span>
+    <span class="pill pill-2">Video Editing</span>
+    <span class="pill pill-3">Digital Marketing</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#portfolio" class="btn btn-primary">View My Work →</a>
+    <a href="#contact" class="btn btn-outline">Let's Talk</a>
+  </div>
+
+  <div class="hero-scroll">Scroll Down</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder" id="aboutImgZone" onclick="triggerUpload('aboutPhoto', 'image')">
+        <img class="uploaded" id="aboutPhotoPreview" src="" alt="" style="display:none;">
+        <div class="upload-icon" id="aboutUploadIcon">🖼️</div>
+        <div class="upload-text" id="aboutUploadText">Click to upload your photo<br><small>JPG, PNG, WEBP</small></div>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('aboutPhoto', 'image')">Change Photo</button>
+      </div>
+      <div class="about-corner"></div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-label">My Story</div>
+      <p class="about-bio">
+        Hey! I'm Kennedy Mwangi — a multidisciplinary creative based in Nairobi, Kenya. With a passion for storytelling through design, motion, and data-driven campaigns, I help brands communicate their message with clarity and impact.<br><br>
+        From pixel-perfect graphic work to scroll-stopping social content and high-converting ad campaigns, I bring a full creative toolkit to every project I take on.
+      </p>
+
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Projects Done</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn btn-primary">Work With Me →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">My Journey</div>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="exp-timeline">
+    <div class="exp-item fade-up">
+      <div class="exp-period">2023 — Present</div>
+      <div class="exp-role">Freelance Creative Director</div>
+      <div class="exp-company">Self-Employed · Nairobi, Kenya</div>
+      <div class="exp-desc">Delivering end-to-end creative solutions for brands across East Africa — brand identities, social media content, video production, and performance marketing campaigns.</div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">2022 — 2023</div>
+      <div class="exp-role">Digital Marketing Specialist</div>
+      <div class="exp-company">Agency / Company Name · Nairobi</div>
+      <div class="exp-desc">Managed paid social campaigns on Meta and Google Ads, produced creative assets, and led content strategy for multiple client accounts with measurable ROI improvements.</div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">2021 — 2022</div>
+      <div class="exp-role">Graphic Designer & Video Editor</div>
+      <div class="exp-company">Agency / Company Name · Nairobi</div>
+      <div class="exp-desc">Designed marketing collateral, brand kits, and edited promotional videos for local businesses and startups, building a strong portfolio across multiple industries.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">My Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card card-lime fade-up">
+      <div class="skill-card-num">01</div>
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Graphic Design</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Adobe Photoshop</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--lime)" data-w="92%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Adobe Illustrator</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--lime)" data-w="88%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Canva Pro</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--lime)" data-w="95%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Figma</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--lime)" data-w="80%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card card-pink fade-up">
+      <div class="skill-card-num">02</div>
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">Video Editing</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Premiere Pro</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--pink)" data-w="90%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>After Effects</span><span>82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--pink)" data-w="82%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>DaVinci Resolve</span><span>78%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--pink)" data-w="78%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>CapCut</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--pink)" data-w="95%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card card-cyan fade-up">
+      <div class="skill-card-num">03</div>
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Digital Marketing</div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Meta Ads</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--cyan)" data-w="88%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Google Ads</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--cyan)" data-w="80%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>SEO / Content</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--cyan)" data-w="85%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Analytics</span><span>82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%; background:var(--cyan)" data-w="82%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO GRID -->
+<section id="portfolio">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Design Portfolio</h2>
+
+  <div class="portfolio-filter">
+    <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPortfolio('branding', this)">Branding</button>
+    <button class="filter-btn" onclick="filterPortfolio('social', this)">Social Media</button>
+    <button class="filter-btn" onclick="filterPortfolio('print', this)">Print</button>
+    <button class="filter-btn" onclick="filterPortfolio('web', this)">Web Design</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <!-- Items injected by JS -->
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-label">Motion Work</div>
+  <h2 class="section-title">Video Showcase</h2>
+
+  <div class="videos-grid" id="videosGrid">
+    <!-- Items injected by JS -->
+  </div>
+
+  <div style="margin-top:2rem; text-align:center;">
+    <button class="btn btn-outline" onclick="addVideoCard()">+ Add Video</button>
+  </div>
+</section>
+
+<!-- MARKETING -->
+<section id="marketing">
+  <div class="section-label">Results I've Driven</div>
+  <h2 class="section-title">Marketing Case Studies</h2>
+
+  <div class="cases-grid">
+    <div class="case-card fade-up">
+      <div class="case-num">01</div>
+      <div class="case-header">
+        <div>
+          <div class="case-category">Social Media Marketing</div>
+          <div class="case-title">Brand Awareness Campaign for Local Startup</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value">340%</span><span class="metric-label">Reach ↑</span></div>
+          <div class="metric"><span class="metric-value">2.1x</span><span class="metric-label">ROAS</span></div>
+          <div class="metric"><span class="metric-value">12K</span><span class="metric-label">New Followers</span></div>
+        </div>
+        <p class="case-desc">Designed and executed a 30-day social media campaign including creative assets, copy, targeting strategy, and weekly performance reports. Grew client's audience from 1K to 13K.</p>
+        <div class="case-tools">
+          <span class="tool-badge">Meta Ads</span>
+          <span class="tool-badge">Canva</span>
+          <span class="tool-badge">Meta Business Suite</span>
+          <span class="tool-badge">Google Analytics</span>
+        </div>
+      </div>
+      <div class="case-img-wrap" id="case1ImgWrap" onclick="triggerUpload('case1Img', 'image')">
+        <img id="case1ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <div class="case-img-upload" id="case1ImgUpload">
+          <span style="font-size:1.5rem; opacity:0.3;">📊</span>
+          <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
+        </div>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case1Img', 'image')">Change</button>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-num">02</div>
+      <div class="case-header">
+        <div>
+          <div class="case-category">Google Ads / SEM</div>
+          <div class="case-title">Lead Generation Campaign — Service Business</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value">65%</span><span class="metric-label">Cost ↓</span></div>
+          <div class="metric"><span class="metric-value">4.8x</span><span class="metric-label">ROAS</span></div>
+          <div class="metric"><span class="metric-value">200+</span><span class="metric-label">Leads/Month</span></div>
+        </div>
+        <p class="case-desc">Rebuilt client's Google Ads account structure, created high-converting landing page, and optimised bidding strategy — cutting cost per lead by 65% while tripling lead volume.</p>
+        <div class="case-tools">
+          <span class="tool-badge">Google Ads</span>
+          <span class="tool-badge">Search Console</span>
+          <span class="tool-badge">GA4</span>
+          <span class="tool-badge">Hotjar</span>
+        </div>
+      </div>
+      <div class="case-img-wrap" id="case2ImgWrap" onclick="triggerUpload('case2Img', 'image')">
+        <img id="case2ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <div class="case-img-upload" id="case2ImgUpload">
+          <span style="font-size:1.5rem; opacity:0.3;">📈</span>
+          <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
+        </div>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case2Img', 'image')">Change</button>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-num">03</div>
+      <div class="case-header">
+        <div>
+          <div class="case-category">Content Strategy</div>
+          <div class="case-title">90-Day Organic Growth Strategy — E-commerce</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value">500%</span><span class="metric-label">Engagement ↑</span></div>
+          <div class="metric"><span class="metric-value">45%</span><span class="metric-label">Traffic ↑</span></div>
+          <div class="metric"><span class="metric-value">30%</span><span class="metric-label">Revenue ↑</span></div>
+        </div>
+        <p class="case-desc">Developed a full content calendar, designed all visuals, shot and edited product videos, and managed community engagement — driving organic revenue growth in 90 days.</p>
+        <div class="case-tools">
+          <span class="tool-badge">Instagram</span>
+          <span class="tool-badge">TikTok</span>
+          <span class="tool-badge">Premiere Pro</span>
+          <span class="tool-badge">Canva</span>
+        </div>
+      </div>
+      <div class="case-img-wrap" id="case3ImgWrap" onclick="triggerUpload('case3Img', 'image')">
+        <img id="case3ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <div class="case-img-upload" id="case3ImgUpload">
+          <span style="font-size:1.5rem; opacity:0.3;">📱</span>
+          <span style="font-size:0.75rem; color:var(--gray);">Click to add campaign screenshot</span>
+        </div>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case3Img', 'image')">Change</button>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-num">04</div>
+      <div class="case-header">
+        <div>
+          <div class="case-category">Email Marketing</div>
+          <div class="case-title">Re-engagement Campaign — Dormant List</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value">38%</span><span class="metric-label">Open Rate</span></div>
+          <div class="metric"><span class="metric-value">12%</span><span class="metric-label">CTR</span></div>
+          <div class="metric"><span class="metric-value">22%</span><span class="metric-label">Re-engaged</span></div>
+        </div>
+        <p class="case-desc">Crafted a 5-email re-engagement sequence with custom designed templates that brought 22% of dormant subscribers back to active status, significantly above industry benchmarks.</p>
+        <div class="case-tools">
+          <span class="tool-badge">Mailchimp</span>
+          <span class="tool-badge">Klaviyo</span>
+          <span class="tool-badge">Figma</span>
+          <span class="tool-badge">A/B Testing</span>
+        </div>
+      </div>
+      <div class="case-img-wrap" id="case4ImgWrap" onclick="triggerUpload('case4Img', 'image')">
+        <img id="case4ImgPreview" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <div class="case-img-upload" id="case4ImgUpload">
+          <span style="font-size:1.5rem; opacity:0.3;">📧</span>
+          <span style="font-size:0.75rem; color:var(--gray);">Click to add email screenshot</span>
+        </div>
+        <button class="media-edit-btn" onclick="event.stopPropagation(); triggerUpload('case4Img', 'image')">Change</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="shape shape-1" style="opacity:0.08; right:-200px; top:-100px;"></div>
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's Work Together</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-tagline">Got a project? Let's make something <span>extraordinary.</span></div>
+      <p style="color:var(--gray); font-size:0.9rem; line-height:1.7; max-width:380px;">
+        Whether you need a brand identity, a campaign strategy, or a video that stops the scroll — I'm ready to bring your vision to life.
+      </p>
+
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#eb808e85858e8f92ab8e868a8287c5888486" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <span class="__cf_email__" data-cfemail="9bf0fef5f5feffe2dbfef6faf2f7b5f8f4f6">[email&#160;protected]</span>
+        </a>
+        <a href="tel:+254700000000" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          +254 700 000 000
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">📍</div>
+          Nairobi, Kenya
+        </a>
+        <a href="https://instagram.com/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">📸</div>
+          @kennedymwangi
+        </a>
+        <a href="https://linkedin.com/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          linkedin.com/in/kennedymwangi
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Graphic Design</option>
+          <option>Video Editing</option>
+          <option>Digital Marketing</option>
+          <option>Brand Identity</option>
+          <option>Social Media Management</option>
+          <option>Full Creative Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget Range</label>
+        <select class="form-select">
+          <option value="">Select budget...</option>
+          <option>Under KES 10,000</option>
+          <option>KES 10,000 – 50,000</option>
+          <option>KES 50,000 – 150,000</option>
+          <option>KES 150,000+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell Me About Your Project</label>
+        <textarea class="form-textarea" placeholder="Describe your project, goals, and timeline..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KM<span>.</span></div>
+  <div class="footer-text">© 2025 Kennedy Mwangi · Built with 🎨 in Nairobi</div>
+  <div style="font-size:0.7rem; color:var(--gray); font-family:'Space Mono',monospace;">Graphic Design · Video · Marketing</div>
+</footer>
+
+<!-- HIDDEN FILE INPUT -->
+<input type="file" id="globalFileInput" style="display:none;" onchange="handleFileUpload(event)">
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+  // =====================
+  // HAMBURGER MENU
+  // =====================
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    const isOpen = menu.classList.contains('open');
+    if (isOpen) {
+      menu.classList.remove('open');
+      burger.classList.remove('open');
+      document.body.style.overflow = '';
+    } else {
+      menu.classList.add('open');
+      burger.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+</script><script>
+  // =====================
+  // CURSOR
+  // =====================
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) *.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button, .portfolio-item, .video-upload-zone, .about-img-placeholder').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  // =====================
+  // SKILL BARS ANIMATION
+  // =====================
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.w;
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObserver.observe(b));
+
+  // =====================
+  // FADE UP ANIMATIONS
+  // =====================
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const fadeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => fadeObs.observe(el));
+
+  // =====================
+  // PORTFOLIO DATA & GRID
+  // =====================
+  let portfolioItems = [
+    { id: 1, title: 'Brand Identity', tag: 'branding', media: null, type: null },
+    { id: 2, title: 'Social Post Design', tag: 'social', media: null, type: null },
+    { id: 3, title: 'Print Flyer', tag: 'print', media: null, type: null },
+    { id: 4, title: 'Web Design Mockup', tag: 'web', media: null, type: null },
+    { id: 5, title: 'Logo Suite', tag: 'branding', media: null, type: null },
+    { id: 6, title: 'Instagram Grid', tag: 'social', media: null, type: null },
+  ];
+  let nextPortfolioId = 7;
+  let currentFilter = 'all';
+
+  function renderPortfolio() {
+    const grid = document.getElementById('portfolioGrid');
+    const filtered = currentFilter === 'all'
+      ? portfolioItems
+      : portfolioItems.filter(i => i.tag === currentFilter);
+
+    grid.innerHTML = filtered.map(item => `
+      <div class="portfolio-item" data-id="${item.id}" data-tag="${item.tag}">
+        ${item.media ? (
+          item.type === 'video'
+            ? `<video src="${item.media}" muted loop autoplay playsinline></video>`
+            : `<img src="${item.media}" alt="${item.title}">`
+        ) : `
+          <div class="portfolio-upload-zone" onclick="triggerPortfolioUpload(${item.id})">
+            <div class="upload-icon">+</div>
+            <div class="upload-text">Upload Image or Video<br><small>JPG, PNG, MP4</small></div>
+          </div>
+        `}
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">${item.title}</div>
+          <div class="portfolio-overlay-tag">${item.tag}</div>
+        </div>
+        ${item.media ? `<button class="media-edit-btn" onclick="event.stopPropagation(); triggerPortfolioUpload(${item.id})">Change</button>` : ''}
+      </div>
+    `).join('') + `
+      <div class="add-card-btn" onclick="addPortfolioCard()">
+        <span style="font-size:1.5rem">+</span>
+        <span>Add Project</span>
+      </div>
+    `;
+
+    // Click to lightbox
+    grid.querySelectorAll('.portfolio-item').forEach(el => {
+      el.addEventListener('click', function(e) {
+        if (e.target.classList.contains('media-edit-btn')) return;
+        const id = parseInt(this.dataset.id);
+        const item = portfolioItems.find(i => i.id === id);
+        if (item && item.media) openLightbox(item.media, item.type);
+      });
+    });
+  }
+
+  function filterPortfolio(tag, btn) {
+    currentFilter = tag;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPortfolio();
+  }
+
+  function addPortfolioCard() {
+    const title = prompt('Project title:', 'New Project') || 'New Project';
+    const tag = prompt('Category (branding / social / print / web):', 'branding') || 'branding';
+    portfolioItems.push({ id: nextPortfolioId++, title, tag, media: null, type: null });
+    renderPortfolio();
+  }
+
+  // =====================
+  // VIDEO CARDS
+  // =====================
+  let videoCards = [
+    { id: 1, title: 'Brand Commercial', desc: 'Full product commercial for a local brand.', tag: 'Commercial', media: null },
+    { id: 2, title: 'Social Media Reel', desc: '15-second vertical reel optimized for Instagram & TikTok.', tag: 'Short Form', media: null },
+    { id: 3, title: 'Event Highlights', desc: 'Fast-paced highlights reel from a corporate event.', tag: 'Event', media: null },
+    { id: 4, title: 'Explainer Video', desc: 'Animated explainer for a fintech product.', tag: 'Animation', media: null },
+  ];
+  let nextVideoId = 5;
+
+  function renderVideos() {
+    const grid = document.getElementById('videosGrid');
+    grid.innerHTML = videoCards.map(v => `
+      <div class="video-card">
+        <div class="video-wrap" id="vwrap_${v.id}">
+          ${v.media ? `
+            <video src="${v.media}" controls preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>
+            <button class="media-edit-btn" onclick="triggerVideoUpload(${v.id})">Change</button>
+          ` : `
+            <div class="video-upload-zone" onclick="triggerVideoUpload(${v.id})">
+              <div class="upload-icon">🎬</div>
+              <div class="video-play-btn">▶</div>
+              <div class="upload-text" style="font-size:0.75rem; color:var(--gray); text-align:center;">Click to upload video<br><small>MP4, MOV, WEBM</small></div>
+            </div>
+          `}
+        </div>
+        <div class="video-info">
+          <div class="video-title">${v.title}</div>
+          <div class="video-desc">${v.desc}</div>
+          <div class="video-tag">${v.tag}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addVideoCard() {
+    const title = prompt('Video title:', 'New Video') || 'New Video';
+    const desc = prompt('Short description:', 'Video description') || 'Video description';
+    const tag = prompt('Tag (e.g. Commercial, Reel, Event):', 'Video') || 'Video';
+    videoCards.push({ id: nextVideoId++, title, desc, tag, media: null });
+    renderVideos();
+  }
+
+  // =====================
+  // UPLOAD SYSTEM
+  // =====================
+  let currentUploadTarget = null;
+  let currentUploadType = null;
+
+  function triggerUpload(target, type) {
+    currentUploadTarget = target;
+    currentUploadType = type;
+    const input = document.getElementById('globalFileInput');
+    input.accept = type === 'video' ? 'video/*' : 'image/*';
+    input.click();
+  }
+
+  function triggerPortfolioUpload(id) {
+    currentUploadTarget = 'portfolio_' + id;
+    currentUploadType = 'any';
+    const input = document.getElementById('globalFileInput');
+    input.accept = 'image/*,video/*';
+    input.click();
+  }
+
+  function triggerVideoUpload(id) {
+    currentUploadTarget = 'video_' + id;
+    currentUploadType = 'video';
+    const input = document.getElementById('globalFileInput');
+    input.accept = 'video/*';
+    input.click();
+  }
+
+  function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const isVideo = file.type.startsWith('video/');
+
+    if (currentUploadTarget === 'aboutPhoto') {
+      const img = document.getElementById('aboutPhotoPreview');
+      img.src = url; img.style.display = 'block';
+      document.getElementById('aboutUploadIcon').style.display = 'none';
+      document.getElementById('aboutUploadText').style.display = 'none';
+    } else if (currentUploadTarget && currentUploadTarget.startsWith('portfolio_')) {
+      const id = parseInt(currentUploadTarget.split('_')[1]);
+      const item = portfolioItems.find(i => i.id === id);
+      if (item) { item.media = url; item.type = isVideo ? 'video' : 'image'; renderPortfolio(); }
+    } else if (currentUploadTarget && currentUploadTarget.startsWith('video_')) {
+      const id = parseInt(currentUploadTarget.split('_')[1]);
+      const card = videoCards.find(v => v.id === id);
+      if (card) { card.media = url; renderVideos(); }
+    } else if (currentUploadTarget && currentUploadTarget.startsWith('case')) {
+      const key = currentUploadTarget;
+      const preview = document.getElementById(key + 'Preview');
+      const uploadZone = document.getElementById(key + 'Upload');
+      if (preview) { preview.src = url; preview.style.display = 'block'; }
+      if (uploadZone) uploadZone.style.display = 'none';
+    }
+
+    showToast('✓ Uploaded successfully!');
+    e.target.value = '';
+  }
+
+  // =====================
+  // LIGHTBOX
+  // =====================
+  function openLightbox(src, type) {
+    const lb = document.getElementById('lightbox');
+    const content = document.getElementById('lightboxContent');
+    content.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">✕</button>`;
+    if (type === 'video') {
+      const v = document.createElement('video');
+      v.src = src; v.controls = true; v.autoplay = true;
+      v.style.maxWidth = '90vw'; v.style.maxHeight = '80vh';
+      content.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = src; content.appendChild(img);
+    }
+    lb.classList.add('active');
+  }
+
+  function closeLightbox(e) {
+    if (e && e.target !== document.getElementById('lightbox')) return;
+    const lb = document.getElementById('lightbox');
+    lb.classList.remove('active');
+    lb.querySelector('video') && lb.querySelector('video').pause && lb.querySelector('video').pause();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('active'); }
+  });
+
+  // =====================
+  // TOAST
+  // =====================
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // =====================
+  // FORM
+  // =====================
+  function handleFormSubmit(e) {
+ 
